@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
-
+import FilterTabs from '@/components/ui/FilterTabs';
 import { JOBS, JOB_TYPES, type JobType } from '@/data/careers';
 
 import { OPEN_ROLES_ID } from './CareersHero';
@@ -26,42 +25,12 @@ export default function CareersList() {
           Find the role that fits you best.
         </h2>
 
-        <div className="scrollbar-hide flex items-center gap-3 overflow-x-auto md:gap-4">
-          {FILTERS.map((filter) => {
-            const isActive = filter === activeFilter;
-            const icon = isActive ? 'circle-check' : 'circle-placeholder';
-
-            return (
-              <button
-                key={filter}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setActiveFilter(filter)}
-                className={`flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full py-2 pr-4 pl-2 text-[14px] leading-none tracking-[-0.3125px] transition-colors md:h-12 md:gap-2 md:py-0 md:pr-5 md:pl-3 md:text-[16px] ${
-                  isActive
-                    ? 'text-white ring-[1.5px] ring-inset ring-white'
-                    : 'bg-[#2a2a2a] text-white/80 hover:text-white'
-                }`}
-              >
-                <Image
-                  src={`/icons/${icon}-sm.svg`}
-                  alt=""
-                  width={20}
-                  height={20}
-                  className="md:hidden"
-                />
-                <Image
-                  src={`/icons/${icon}.svg`}
-                  alt=""
-                  width={28}
-                  height={28}
-                  className="hidden md:block"
-                />
-                {filter}
-              </button>
-            );
-          })}
-        </div>
+        <FilterTabs
+          options={FILTERS}
+          value={activeFilter}
+          onChange={setActiveFilter}
+          ariaLabel="Filter roles by type"
+        />
       </div>
 
       {visibleTypes.map((type) => (

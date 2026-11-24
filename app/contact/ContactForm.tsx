@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
 import Image from 'next/image';
 
-import GradientButton from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import {
   MESSAGE_CHARACTER_LIMIT,
   MESSAGE_WORD_LIMIT,
@@ -256,9 +256,9 @@ export default function ContactForm({ email }: { email: string }) {
         </div>
       </div>
 
-      <GradientButton type="submit" variant="subtle" className="w-full">
+      <Button type="submit" variant="subtle" className="w-full">
         Contact Us
-      </GradientButton>
+      </Button>
     </form>
   );
 }

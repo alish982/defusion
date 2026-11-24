@@ -14,7 +14,7 @@ export default function Pagination({
   if (totalPages <= 1) return null;
 
   return (
-    <div className="mt-14 flex items-center justify-center gap-1.5 border-t border-white/10 pt-8">
+    <div className="mt-14 flex items-center justify-center gap-1.5">
       <button
         type="button"
         onClick={(e) => onPageChange(currentPage - 1, e)}

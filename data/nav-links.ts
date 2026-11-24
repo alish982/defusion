@@ -5,7 +5,8 @@ type NavItem =
 const NAV_LINKS: NavItem[] = [
   { label: 'Research Domains', id: 'domains' },
   { label: 'Why DeepFusion', id: 'why' },
-  { label: 'Publications', id: 'research' },
+  { label: 'Publications', href: '/publications' },
+  { label: 'Blogs', href: '/blogs' },
   { label: 'Careers', href: '/careers' },
 ];
 

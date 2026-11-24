@@ -1,3 +1,5 @@
+import { getYear } from "./format-date";
+
 export type Citation = {
   key: string;
   authors: string;
@@ -10,7 +12,7 @@ export function formatBibtex({
   citation,
 }: {
   title: string;
-  /** Publication date ending in the year, such as "Aug 2026". */
+  /** ISO publication date, such as "2026-08". */
   date: string;
   citation: Citation;
 }) {
@@ -19,7 +21,7 @@ export function formatBibtex({
     `  title   = {${title}},`,
     `  author  = {${citation.authors}},`,
     `  journal = {${citation.venue}},`,
-    `  year    = {${date.split(" ").pop()}}`,
+    `  year    = {${getYear(date)}}`,
     "}",
   ].join("\n");
 }

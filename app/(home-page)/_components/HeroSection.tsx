@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 
-import GradientButton from "@/components/ui/Button";
+import Button from "@/components/ui/Button";
 import ScrollLink from "@/components/ui/ScrollLink";
 import LayoutWrapper from "@/components/layouts/LayoutWrapper";
+import GradientText from "@/components/shared/GradientText";
 
 export default function HeroSection() {
   return (
@@ -40,9 +41,9 @@ export default function HeroSection() {
         <LayoutWrapper>
           <div className="max-w-2xl">
             <h1 className="text-balance text-[2.25rem] font-creato font-normal leading-[1.1] tracking-tight sm:text-5xl md:text-6xl lg:text-[4.75rem] lg:leading-[1.08]">
-              <span className="font-creato bg-gradient-to-r from-[#7F9AB4] to-[#F4F4F5] bg-clip-text text-transparent whitespace-nowrap">
+              <GradientText className="whitespace-nowrap font-creato">
                 Frontier Intelligence.
-              </span>
+              </GradientText>
               <br />
               Global Scale.
             </h1>
@@ -54,22 +55,22 @@ export default function HeroSection() {
             </p>
 
             <div className="mt-9 flex flex-col items-stretch gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
-              <GradientButton
+              <Button
                 as={ScrollLink}
                 variant="subtle"
                 to="research"
                 className="w-full sm:w-auto"
               >
                 Explore the Research
-              </GradientButton>
-              <GradientButton
+              </Button>
+              <Button
                 as={Link}
                 variant="outline"
                 href="/careers"
                 className="w-full sm:w-auto"
               >
                 View Careers
-              </GradientButton>
+              </Button>
             </div>
           </div>
         </LayoutWrapper>

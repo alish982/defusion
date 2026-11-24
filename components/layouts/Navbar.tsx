@@ -7,7 +7,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import gsap from 'gsap';
 
 import ScrollLink from '@/components/ui/ScrollLink';
-import GradientButton from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import LayoutWrapper from '@/components/layouts/LayoutWrapper';
 
 import { useHideOnScroll } from '@/components/smooth-scroll/HideOnScroll';
@@ -107,14 +107,14 @@ export default function Navbar() {
             </nav>
 
             <div className="flex flex-1 items-center justify-end gap-3">
-              <GradientButton
+              <Button
                 as={Link}
                 href="/contact"
                 showArrow={false}
                 className="max-lg:hidden h-10! hover:opacity-65"
               >
                 Get in Touch
-              </GradientButton>
+              </Button>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -170,14 +170,14 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <GradientButton
+        <Button
           as={Link}
           href="/contact"
           onClick={() => setOpen(false)}
           className="mt-auto w-full"
         >
           Get in Touch
-        </GradientButton>
+        </Button>
       </div>
     </header>
   );

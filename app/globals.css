@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-ink: #050506;
@@ -46,8 +46,8 @@ body {
   background: var(--color-ink);
   color: var(--color-paper);
   font-feature-settings:
-    "ss01" 1,
-    "cv05" 1;
+    'ss01' 1,
+    'cv05' 1;
 }
 
 /* The root layout always renders the footer, so a page opts out with this attribute. */
@@ -70,12 +70,37 @@ body:has([data-hide-footer]) footer {
 }
 
 .eyebrow::before {
-  content: "";
+  content: '';
   width: 5px;
   height: 5px;
   border-radius: 999px;
   background: var(--color-accent);
   box-shadow: 0 0 0 3px rgba(124, 158, 255, 0.15);
+}
+
+/*
+ * Gradient border on a card. It is a real (transparent) border with the
+ * gradient painted behind it, so overflow-hidden clips children inside the
+ * border and the rounded corners stay intact.
+ *
+ * --border-gradient-width: border thickness (1px by default).
+ * --border-gradient-fill:  the card's background (#121212 by default); use it
+ *                          instead of a bg-* class, which would hide the border.
+ */
+@utility border-gradient {
+  border: var(--border-gradient-width, 1px) solid transparent;
+  background:
+    linear-gradient(
+        var(--border-gradient-fill, #121212),
+        var(--border-gradient-fill, #121212)
+      )
+      padding-box,
+    linear-gradient(
+        90deg,
+        rgba(0, 65, 129, 0.4) 43%,
+        rgba(255, 255, 255, 0.2) 100%
+      )
+      border-box;
 }
 
 .hairline {

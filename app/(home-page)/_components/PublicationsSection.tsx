@@ -1,11 +1,12 @@
-import Image from 'next/image';
-import { PAPERS } from '@/data/project';
-import GradientButton from '@/components/ui/Button';
 import Link from 'next/link';
+
+import Button from '@/components/ui/Button';
 import PublicationCard from '@/app/publications/PublicationCard';
-import CiteButton from '@/app/publications/CiteButton';
-import { formatBibtex } from '@/utils/bibtex';
 import LayoutWrapper from '@/components/layouts/LayoutWrapper';
+
+import { publications } from '@/data/publications';
+
+const RECENT_PUBLICATIONS = publications.slice(0, 3);
 
 export default function PublicationsSection() {
   return (
@@ -22,87 +23,56 @@ export default function PublicationsSection() {
               <br className="sm:hidden" /> Works
             </h2>
           </div>
-          <GradientButton
+          <Button
             as={Link}
             variant="outline"
             href="/publications"
-            className="max-lg:hidden hover:scale-110"
+            className="max-md:hidden"
           >
             All Publications
-          </GradientButton>
+          </Button>
         </div>
 
-        {/* Desktop / tablet: grid */}
-        <div className="mt-12 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-4">
-          {PAPERS.map((p) => (
+        {/* Desktop: grid */}
+        <div className="mt-12 hidden gap-6 lg:grid lg:grid-cols-3">
+          {RECENT_PUBLICATIONS.map((p) => (
             <PublicationCard
               date={p.date}
-              key={p.title}
-              tag={p.tag}
+              key={p.slug}
+              tag={p.category}
               title={p.title}
-              desc={p.desc}
-              readHref={p.href}
+              accent={p.accent}
               citation={p.citation}
             />
           ))}
         </div>
 
-        {/* Mobile: swipeable slider*/}
-        <div className="mt-8 sm:hidden">
+        {/* Mobile / tablet: swipeable slider */}
+        <div className="mt-8 sm:mt-12 lg:hidden">
           <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 -mx-4 scrollbar-hide">
-            {PAPERS.map((p) => (
-              <article
-                key={p.title}
-                className="flex flex-col overflow-hidden rounded-2xl border hairline bg-surface w-[85%] shrink-0 snap-center"
-              >
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src="/images/image1.png"
-                    alt=""
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-5 bg-[#181818]">
-                  <p className="text-[12px] uppercase tracking-wide text-muted-2">
-                    {p.tag}
-                  </p>
-                  <h3 className="mt-3 text-[18px] font-medium font-creato leading-snug">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-[16px] text-muted-2">{p.desc}</p>
-                  <div className="mt-auto grid grid-cols-2 gap-[13px] pt-4">
-                    <GradientButton
-                      as="a"
-                      variant="subtle"
-                      href={p.href}
-                      className="h-11! min-w-0 px-2!"
-                    >
-                      Read
-                    </GradientButton>
-                    <CiteButton
-                      bibtex={formatBibtex({
-                        title: p.title,
-                        date: p.date,
-                        citation: p.citation,
-                      })}
-                    />
-                  </div>
-                </div>
-              </article>
+            {RECENT_PUBLICATIONS.map((p) => (
+              <PublicationCard
+                key={p.slug}
+                date={p.date}
+                tag={p.category}
+                title={p.title}
+                accent={p.accent}
+                citation={p.citation}
+                className="w-[85%] shrink-0 snap-center sm:w-[45%] sm:snap-start"
+              />
             ))}
           </div>
         </div>
 
-        <div className="mt-8 flex lg:hidden">
-          <GradientButton
+        <div className="mt-8 flex md:hidden">
+          <Button
             as={Link}
-            variant="outline"
+            variant="gradient"
             href="/publications"
             className="w-full"
           >
             All Publications
-          </GradientButton>
+          </Button>
         </div>
       </LayoutWrapper>
     </section>
