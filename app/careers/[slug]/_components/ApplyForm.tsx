@@ -5,7 +5,7 @@ import type { ChangeEvent, DragEvent, FormEvent, ReactNode } from 'react';
 import Image from 'next/image';
 import { useLenis } from 'lenis/react';
 
-import GradientButton from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import { CAREERS_EMAIL } from '@/data/careers';
 import {
   RESUME_EXTENSIONS,
@@ -286,9 +286,9 @@ export default function ApplyForm({ jobTitle }: { jobTitle: string }) {
           </div>
         </div>
 
-        <GradientButton type="submit" variant="subtle" className="w-full">
+        <Button type="submit" variant="subtle" className="w-full">
           Apply for this Role
-        </GradientButton>
+        </Button>
 
         {draftedResume && (
           <p role="status" className="text-[14px] leading-[1.4] text-white/70">

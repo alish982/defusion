@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import GradientButton from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import type { Job } from '@/data/careers';
 
 const VARIANTS = {
@@ -45,7 +45,7 @@ export default function JobRow({
         </p>
       </div>
       {/* The link's ::after covers the whole row, so the row is one click target. */}
-      <GradientButton
+      <Button
         as={Link}
         variant="outline"
         href={`/careers/${job.slug}`}
@@ -53,7 +53,7 @@ export default function JobRow({
         className="static! h-11! w-full border-[#414b56]! after:absolute after:inset-0 hover:opacity-100! md:w-auto md:justify-self-end md:border-[#3d4955]! md:group-hover:border-[#414b56]!"
       >
         Apply Now
-      </GradientButton>
+      </Button>
     </li>
   );
 }

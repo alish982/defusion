@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useLenis } from 'lenis/react';
 
 import { useHideOnScroll } from '@/components/smooth-scroll/HideOnScroll';
-import GradientButton from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 
 import { OPEN_ROLES_ID } from '../../_components/CareersHero';
 
@@ -52,7 +52,7 @@ export default function JobDetail({
 
   return (
     <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,41.25rem)_25rem] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-10 xl:grid-cols-[minmax(0,41.25rem)_31.25rem]">
-      <GradientButton
+      <Button
         as={Link}
         variant="outline"
         href={`/careers#${OPEN_ROLES_ID}`}
@@ -67,7 +67,7 @@ export default function JobDetail({
           aria-hidden="true"
         />
         Back
-      </GradientButton>
+      </Button>
 
       {/* Pinned under the navbar, moving to the top of the screen while the navbar is hidden. */}
       <div

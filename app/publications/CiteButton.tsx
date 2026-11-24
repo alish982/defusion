@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { useLenis } from "lenis/react";
 
-import GradientButton from "@/components/ui/Button";
+import Button from "@/components/ui/Button";
 
 const COPY_LABELS = {
   idle: "Copy BibTeX",
@@ -68,14 +68,14 @@ export default function CiteButton({ bibtex }: { bibtex: string }) {
 
   return (
     <>
-      <GradientButton
+      <Button
         type="button"
         variant="outline"
         onClick={openDialog}
         className="h-11! min-w-0 px-2!"
       >
         Cite
-      </GradientButton>
+      </Button>
 
       <dialog
         ref={dialogRef}
@@ -101,7 +101,7 @@ export default function CiteButton({ bibtex }: { bibtex: string }) {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <GradientButton
+              <Button
                 type="button"
                 variant="subtle"
                 onClick={copyBibtex}
@@ -109,15 +109,15 @@ export default function CiteButton({ bibtex }: { bibtex: string }) {
                 className="min-w-0 px-2!"
               >
                 {COPY_LABELS[copyStatus]}
-              </GradientButton>
-              <GradientButton
+              </Button>
+              <Button
                 type="button"
                 variant="outline"
                 onClick={closeDialog}
                 className="min-w-0 px-2!"
               >
                 Close
-              </GradientButton>
+              </Button>
             </div>
           </div>
         </div>

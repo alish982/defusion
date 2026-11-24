@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 
 import LayoutWrapper from '@/components/layouts/LayoutWrapper';
+import GradientText from '@/components/shared/GradientText';
 import { GRADIENT_BORDER_CLASSES } from '@/components/ui/Button';
 
 import ContactForm from './ContactForm';
@@ -32,9 +33,12 @@ export default function ContactPage() {
       <LayoutWrapper>
         <div className="flex flex-col gap-10 md:gap-17">
           <div className="flex flex-col gap-[19px] md:flex-row md:items-end md:justify-between md:gap-4">
-            <h1 className="w-full max-w-[390px] bg-gradient-to-r from-[#7F9AB4] from-[9.277%] to-[#F4F4F5] to-[66.538%] bg-clip-text font-creato text-[2.75rem] font-normal leading-[0.88] tracking-[-2px] text-transparent md:text-[64px]">
+            <GradientText
+              as="h1"
+              className="w-full max-w-[390px] font-creato text-[2.75rem] font-normal leading-[0.88] tracking-[-2px] md:text-[64px]"
+            >
               Contact Us
-            </h1>
+            </GradientText>
             <p className="text-[14px] leading-[1.4] text-white/70 md:w-[380px] md:shrink-0 md:text-[16px] md:leading-[1.5] md:text-white/78">
               Research collaborations, partnerships, press.
               <br />

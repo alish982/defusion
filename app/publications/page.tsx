@@ -1,22 +1,28 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useLenis } from "lenis/react";
-import { publications } from "@/data/publications";
-import LayoutWrapper from "@/components/layouts/LayoutWrapper";
-import PublicationCard from "./PublicationCard";
-import Pagination from "@/components/ui/Pagination";
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLenis } from 'lenis/react';
+import { publications } from '@/data/publications';
+import LayoutWrapper from '@/components/layouts/LayoutWrapper';
+import PublicationCard from './PublicationCard';
+import Pagination from '@/components/ui/Pagination';
+import FilterTabs from '@/components/ui/FilterTabs';
 
-const CATEGORIES = ["All", "Edge AI", "Speech and Voice", "Multimodal"];
+const CATEGORIES = [
+  'All',
+  'Edge AI',
+  'Speech and Voice',
+  'Multimodal',
+] as const;
 const ITEMS_PER_PAGE = 8;
 const TRANSITION_MS = 220;
 
 export default function ProjectsPage() {
   const [isLoading, setIsLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] =
+    useState<(typeof CATEGORIES)[number]>('All');
   const [currentPage, setCurrentPage] = useState(1);
-  const [displayPage, setDisplayPage] = useState(1); 
+  const [displayPage, setDisplayPage] = useState(1);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
   const isFirstRender = useRef(true);
@@ -28,7 +34,7 @@ export default function ProjectsPage() {
   }, []);
 
   const filteredPublications = useMemo(() => {
-    if (activeCategory === "All") return publications;
+    if (activeCategory === 'All') return publications;
     return publications.filter((pub) => pub.category === activeCategory);
   }, [activeCategory]);
 
@@ -99,32 +105,20 @@ export default function ProjectsPage() {
             spanning speech, multimodal systems, and model efficiency.
           </p>
 
-          <div className="mb-10 flex flex-wrap gap-2.5">
-            {CATEGORIES.map((category) => {
-              const isActive = category === activeCategory;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition-colors duration-200 ${
-                    isActive
-                      ? "border-[#5CAEFF] bg-[#5CAEFF]/10 text-[#5CAEFF]"
-                      : "border-white/10 text-neutral-400 hover:border-white/20 hover:text-neutral-100"
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+          <FilterTabs
+            options={CATEGORIES}
+            value={activeCategory}
+            onChange={setActiveCategory}
+            ariaLabel="Filter publications by category"
+            className="mb-10"
+          />
 
           <div
-            className="grid grid-cols-1 gap-6 transition-all ease-out sm:grid-cols-2 lg:grid-cols-4"
+            className="grid grid-cols-1 gap-6 transition-all ease-out sm:grid-cols-2 lg:grid-cols-3"
             style={{
               transitionDuration: `${TRANSITION_MS}ms`,
               opacity: isTransitioning ? 0 : 1,
-              transform: isTransitioning ? "translateY(10px)" : "translateY(0)",
+              transform: isTransitioning ? 'translateY(10px)' : 'translateY(0)',
             }}
           >
             {isLoading
@@ -148,7 +142,6 @@ export default function ProjectsPage() {
                     date={pub.date}
                     tag={pub.category}
                     title={pub.title}
-                    desc={pub.summary}
                     accent={pub.accent}
                     citation={pub.citation}
                   />

@@ -9,6 +9,7 @@ type LegalSection = {
 type LegalDocument = {
   title: string;
   intro: string;
+  /** ISO date, e.g. "2026-11-06". */
   lastUpdated: string;
   sections: LegalSection[];
 };
@@ -18,7 +19,7 @@ const PRIVACY_POLICY: LegalDocument = {
   title: 'Privacy Policy',
   intro:
     'How DeepFusion AI Labs collects, uses, and protects your information when you visit our website or get in touch with us.',
-  lastUpdated: 'November 6, 2026',
+  lastUpdated: '2026-11-06',
   sections: [
     {
       title: 'Information We Collect',
@@ -87,7 +88,7 @@ const TERMS_AND_CONDITIONS: LegalDocument = {
   title: 'Terms & Conditions',
   intro:
     'The terms that apply when you access or use the DeepFusion AI Labs website.',
-  lastUpdated: 'November 6, 2026',
+  lastUpdated: '2026-11-06',
   sections: [
     {
       title: 'Acceptance of Terms',

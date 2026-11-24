@@ -36,7 +36,7 @@ const VARIANT_CLASSES = {
   `,
 };
 
-type GradientButtonProps<T extends ElementType> = {
+type ButtonProps<T extends ElementType> = {
   as?: T;
   variant?: keyof typeof VARIANT_CLASSES;
   showArrow?: boolean;
@@ -44,14 +44,14 @@ type GradientButtonProps<T extends ElementType> = {
   children: React.ReactNode;
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "className" | "children">;
 
-export default function GradientButton<T extends ElementType = "button">({
+export default function Button<T extends ElementType = "button">({
   as,
   variant = "gradient",
   showArrow = true,
   className = "",
   children,
   ...props
-}: GradientButtonProps<T>) {
+}: ButtonProps<T>) {
   const Component: ElementType = as ?? "button";
 
   return (
