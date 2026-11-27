@@ -1,10 +1,9 @@
-import Image from 'next/image';
+import Image from "next/image";
 
-import Button from '@/components/ui/Button';
-import CiteButton from './CiteButton';
+import GradientButton from "@/components/ui/Button";
+import { formatBibtex, type Citation } from "@/utils/bibtex";
 
-import { formatBibtex, type Citation } from '@/utils/bibtex';
-import { formatDate } from '@/utils/format-date';
+import CiteButton from "./CiteButton";
 
 type PublicationCardProps = {
   date: string;
@@ -22,39 +21,56 @@ export default function PublicationCard({
   date,
   tag,
   title,
-  image = '/images/image1.png',
-  imageAlt = '',
-  readHref = '#',
+  image = "/images/image1.png",
+  imageAlt = "",
+  accent,
+  readHref = "#",
   citation,
-  className = '',
+  className = "",
 }: PublicationCardProps) {
   return (
-    <div
-      className={`border-gradient flex flex-col overflow-hidden rounded-2xl [--border-gradient-fill:#181818] ${className}`}
+    <article
+      className={`flex flex-col overflow-hidden rounded-2xl border hairline bg-[#181818] ${className}`}
     >
-      <div className="relative aspect-[4/3] md:h-[225px]">
+      <div className="relative aspect-[393/224]">
         <Image src={image} alt={imageAlt} fill className="object-cover" />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[12px] uppercase tracking-wide text-muted-2">
-          {tag}
-          {'  '}- <time dateTime={date}>{formatDate(date, 'monthYear')}</time>
-        </p>
-        <h3 className="mt-3 font-creato text-[18px] font-medium leading-snug line-clamp-2">
+        <div className=" flex w-full justify-between items-center">
+          <p className="text-[14px] uppercase  text-muted-2 flex gap-2 items-center">
+            {tag}
+            {"  "}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="6"
+              height="6"
+              viewBox="0 0 6 6"
+              fill="none"
+            >
+              <circle cx="3" cy="3" r="3" fill="white" fillOpacity="0.5" />
+            </svg>
+            {date}
+          </p>
+
+          <CiteButton
+            bibtex={formatBibtex({ title, date, citation })}
+            linkbutton
+          />
+        </div>
+        <h3 className="mt-6 font-creato text-[18px] font-medium leading-snug">
           {title}
         </h3>
-        <div className="mt-auto grid grid-cols-2 gap-[13px] pt-4">
-          <Button
+        <div className="mt-auto   pt-8">
+          <GradientButton
             as="a"
             variant="subtle"
             href={readHref}
-            className="h-11! min-w-0 px-2!"
+            className="h-12! w-full px-2!"
           >
             Read
-          </Button>
-          <CiteButton bibtex={formatBibtex({ title, date, citation })} />
+          </GradientButton>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
