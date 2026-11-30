@@ -64,7 +64,7 @@ export default function TableOfContents({ items, articleRef }: Props) {
       className={[
         "fixed inset-x-0 top-0 z-40 lg:hidden",
         "border-b border-white/10 bg-black",
-        "transition-opacity duration-500 ease-out motion-reduce:transition-none",
+        "transition-opacity  duration-500 ease-out motion-reduce:transition-none",
         barVisible ? "opacity-100" : "opacity-0 pointer-events-none",
       ].join(" ")}
     >
@@ -119,7 +119,7 @@ export default function TableOfContents({ items, articleRef }: Props) {
                 <button
                   type="button"
                   onClick={() => goTo(item.id)}
-                  className={`flex w-full items-center gap-3 px-4 py-3 text-left text-[14px] transition-colors sm:px-8 ${
+                  className={`flex w-full  items-center gap-3 px-4 py-3 text-left text-[14px] transition-colors sm:px-8 ${
                     isActive ? "text-white" : "text-[#FFFFFFA3]"
                   }`}
                 >
@@ -166,7 +166,7 @@ export default function TableOfContents({ items, articleRef }: Props) {
               <button
                 type="button"
                 onClick={() => goTo(item.id)}
-                className={`text-left text-[14px] transition-colors duration-300 ${
+                className={`text-left text-[14px] cursor-pointer transition-colors duration-300 ${
                   item.id === activeId
                     ? "text-white"
                     : "text-[#FFFFFFA3] hover:text-white"
