@@ -1,23 +1,23 @@
-'use client';
+"use client";
 
-import { useMemo, useRef, useState } from 'react';
-import { useLenis } from 'lenis/react';
+import { useMemo, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 
-import FilterTabs from '@/components/ui/FilterTabs';
-import Pagination from '@/components/ui/Pagination';
-import SearchInput from '@/components/ui/SearchInput';
-import { BLOG_TYPES, type Blog, type BlogType } from '@/data/blogs';
+import FilterTabs from "@/components/ui/FilterTabs";
+import Pagination from "@/components/ui/Pagination";
+import SearchInput from "@/components/ui/SearchInput";
+import { BLOG_TYPES, type Blog, type BlogType } from "@/data/blogs";
 
-import BlogCard from './BlogCard';
+import BlogCard from "./BlogCard";
 
-type Filter = 'All' | BlogType;
+type Filter = "All" | BlogType;
 
-const FILTERS: Filter[] = ['All', ...BLOG_TYPES];
+const FILTERS: Filter[] = ["All", ...BLOG_TYPES];
 const ITEMS_PER_PAGE = 9;
 
 export default function BlogsListSection({ blogs }: { blogs: Blog[] }) {
-  const [activeFilter, setActiveFilter] = useState<Filter>('All');
-  const [query, setQuery] = useState('');
+  const [activeFilter, setActiveFilter] = useState<Filter>("All");
+  const [query, setQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const topRef = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
@@ -27,7 +27,7 @@ export default function BlogsListSection({ blogs }: { blogs: Blog[] }) {
 
     return blogs.filter(
       (blog) =>
-        (activeFilter === 'All' || blog.type === activeFilter) &&
+        (activeFilter === "All" || blog.type === activeFilter) &&
         (!search ||
           blog.title.toLowerCase().includes(search) ||
           blog.category.toLowerCase().includes(search)),
