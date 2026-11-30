@@ -88,7 +88,7 @@ export default function CiteButton({
           onKeyDown={handleTriggerKeyDown}
           className="text-[#5CAEFF] flex gap-1.5 items-center border-b cursor-pointer hover:text-[#1f8efd] transition-all duration-300 ease-in-out"
         >
-          <span className="text-[14px] lg:text-[16px] tracking-[-0.312px]">
+          <span className="text-[12px] md:text-[16px] tracking-[-0.312px]">
             Cite
           </span>
           <ArrowIcon className="max-lg:w-[14px] max-lg:h-[14px]" />
@@ -110,22 +110,25 @@ export default function CiteButton({
         onClick={handleDialogClick}
         aria-labelledby="cite-dialog-title"
         data-lenis-prevent
-        className="m-auto max-h-[calc(100dvh-32px)]  max-w-[565px] overflow-y-auto rounded-xl bg-[#1b1b1b] text-white backdrop:bg-black/82"
+        className="m-auto max-h-[calc(100dvh-32px)] max-w-[565px] max-sm:w-[calc(100vw-32px)] max-sm:min-w-0 overflow-y-auto rounded-xl bg-[#1b1b1b] text-white backdrop:bg-black/82"
       >
-        <div className="flex flex-col gap-6 p-5 sm:p-6">
-          <div className=" flex justify-between  items-center">
+        <div className="flex flex-col gap-6 max-sm:gap-5 p-5 max-sm:p-4 sm:p-6">
+          <div className=" flex justify-between  items-center gap-2">
             <h2
               id="cite-dialog-title"
-              className="font-creato text-[24px] font-normal leading-[1.1]"
+              className="font-creato text-[24px] max-sm:text-[20px] font-normal leading-[1.1]"
             >
               Cite this paper
             </h2>
-            <CrossIcon onClick={closeDialog} className=" cursor-pointer" />
+            <CrossIcon
+              onClick={closeDialog}
+              className=" cursor-pointer shrink-0 max-sm:p-1 max-sm:-mr-1"
+            />
           </div>
 
-          <div className="flex flex-col gap-6">
-            <div className="rounded-lg bg-[#151515] p-5">
-              <pre className="max-w-[346px] whitespace-pre-wrap font-sans text-[14px] leading-[1.4] text-white/68 [overflow-wrap:anywhere]">
+          <div className="flex flex-col gap-6 max-sm:gap-5">
+            <div className="rounded-lg bg-[#151515] p-5 max-sm:p-4">
+              <pre className="max-w-[346px] max-sm:max-w-full whitespace-pre-wrap font-sans text-[14px] max-sm:text-[13px] leading-[1.4] text-white/68 [overflow-wrap:anywhere]">
                 {bibtex}
               </pre>
             </div>

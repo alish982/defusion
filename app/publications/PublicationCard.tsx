@@ -37,7 +37,7 @@ export default function PublicationCard({
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className=" flex w-full justify-between items-center">
-          <p className="text-[14px] uppercase  text-muted-2 flex gap-2 items-center">
+          <p className="md:text-[14px] text-[12px] uppercase  text-muted-2 flex gap-2 items-center">
             {tag}
             {"  "}
             <svg
@@ -57,7 +57,7 @@ export default function PublicationCard({
             linkbutton
           />
         </div>
-        <h3 className="mt-6 font-creato text-[18px] font-medium leading-snug">
+        <h3 className="mt-6 font-creato text-[16px] md:text-[18px] font-medium leading-snug">
           {title}
         </h3>
         <div className="mt-auto   pt-8">

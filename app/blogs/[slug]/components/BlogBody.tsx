@@ -5,7 +5,7 @@ import { useMemo, useRef } from "react";
 import TableOfContents, { type TocItem } from "./TableOfContents";
 import { calculateReadTime } from "@/utils/get-calculate-time";
 import { formatDate } from "@/utils/format-date";
-import { blogs, type BlogSection } from "@/data/blogs";
+import { type BlogSection } from "@/data/blogs";
 
 const INTRO =
   "Real-time speech recognition has become table stakes for modern voice interfaces — but for low-resource languages like Nepali, streaming ASR remains a largely unsolved problem. Most published Nepali ASR work focuses on offline, full-utterance transcription, where the model can see the entire audio clip before producing a transcript.";
@@ -36,10 +36,14 @@ export default function BlogBody({
   }, [sections]);
 
   return (
-    <div className="flex w-full flex-col items-stretch gap-8 lg:flex-row lg:items-start lg:justify-center lg:gap-10 xl:gap-[86px]">
-      <TableOfContents items={items} articleRef={articleRef} />
+    <div className="flex w-full flex-col gap-8 lg:grid lg:grid-cols-[1fr_minmax(0,630px)_1fr] lg:gap-0">
+      {/* LEFT: TOC, pushed against the article */}
+      <div className="hidden lg:col-start-1 lg:row-start-1 lg:flex lg:justify-end lg:pr-10 xl:pr-[42px]">
+        <TableOfContents items={items} articleRef={articleRef} />
+      </div>
 
-      <div className="order-first flex flex-row flex-wrap items-center gap-x-5 gap-y-2 lg:order-last lg:flex-col lg:items-start lg:gap-5 lg:shrink-0">
+      {/* RIGHT: meta, same row as the article */}
+      <div className="order-first flex flex-row flex-wrap items-center gap-x-5 gap-y-2 lg:order-none lg:col-start-3 lg:row-start-1 lg:flex-col lg:items-start lg:gap-5 lg:pl-10 xl:pl-[130px]">
         {publishedAt ? (
           <time
             dateTime={publishedAt}
@@ -52,9 +56,10 @@ export default function BlogBody({
         <p className="meta-text cursor-pointer">Share</p>
       </div>
 
+      {/* CENTER: article, same center line as the image */}
       <div
         ref={articleRef}
-        className="flex w-full min-w-0 max-w-[630px] flex-col gap-10 md:gap-[56px] lg:flex-1"
+        className="mx-auto flex w-full min-w-0 max-w-[630px] flex-col gap-10 md:gap-[56px] lg:col-start-2 lg:row-start-1"
       >
         <div className="flex flex-col gap-5">
           <p className="prose-body">{INTRO}</p>
